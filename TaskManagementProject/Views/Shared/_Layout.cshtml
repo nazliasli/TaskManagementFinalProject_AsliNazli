@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TaskFlow</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- İkonların sorunsuz çalışması için Bootstrap Icons paketini ekledik -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-info fs-4" asp-controller="Home" asp-action="Index">
+                TaskFlow
+            </a>
+
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-4">
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" asp-controller="TodoTask" asp-action="Index">Görevlerim</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" asp-controller="Note" asp-action="Index">Notlarım</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" asp-controller="Home" asp-action="Blog">Blog</a>
+                    </li>
+                   
+                    <li class="nav-item">
+                        <a class="nav-link text-dark fw-semibold px-3" asp-controller="Home" asp-action="Faq">S.S.S</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    @if (Context.Session.GetInt32("UserId") == null)
+                    {
+                        <a class="btn btn-sm btn-outline-secondary px-3" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                        <a class="btn btn-sm btn-info text-white px-3" asp-controller="Account" asp-action="Register">Kayıt Ol</a>
+                    }
+                    else
+                    {
+                        <span class="me-3 text-dark small fw-medium border-end pe-3">
+                            Hoş geldin, @Context.Session.GetString("UserFullName")
+                        </span>
+                        <a class="btn btn-sm btn-outline-danger px-3" asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top text-muted text-center py-3 bg-white mt-5">
+        <div class="container">
+            &copy; 2026 - TaskFlow Proje Yönetimi
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

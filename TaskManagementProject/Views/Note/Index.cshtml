@@ -1,0 +1,161 @@
+﻿@model IEnumerable<TaskManagementProject.Models.Note>
+@using System.Text.Encodings.Web
+
+@{
+    ViewData["Title"] = "Notlarım";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">
+                <i class="bi bi-journal-text text-info me-2"></i>Kişisel Not Panom
+            </h2>
+            <p class="text-muted small mb-0">Önemli fikirlerinizi, ders notlarınızı ve fotoğraflı anılarınızı burada saklayın.</p>
+        </div>
+        <button class="btn btn-info text-white rounded-pill px-4 fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#yeniNotModal">
+            <i class="bi bi-plus-lg me-2"></i>Yeni Not Yaz
+        </button>
+    </div>
+
+    <div class="row g-4">
+        @if (Model == null || !Model.Any())
+        {
+            <div class="col-12 text-center py-5">
+                <div class="card p-5 border-0 bg-white shadow-sm rounded-3">
+                    <i class="bi bi-sticky text-muted fs-1 mb-3"></i>
+                    <h5 class="text-secondary fw-semibold">Defteriniz şu an bomboş.</h5>
+                    <p class="text-muted small">İlk fotoğraflı notunuzu hemen sağ üstteki butondan yazmaya başlayın!</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            @foreach (var note in Model)
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm border-0 rounded-3 not-kart-efekt" style="border-top: 5px solid #0dcaf0 !important; background-color: #fff9db !important;">
+                        <div class="card-body p-4 d-flex flex-column">
+
+                            @if (!string.IsNullOrEmpty(note.ImagePath))
+                            {
+                                <div class="mb-3 text-center bg-white p-1 rounded border">
+                                    <a href="~/uploads/@note.ImagePath" target="_blank">
+                                        <img src="~/uploads/@note.ImagePath" class="img-fluid rounded shadow-sm" style="max-height: 150px; object-fit: cover; width: 100%;" />
+                                    </a>
+                                </div>
+                            }
+
+                            <h5 class="card-title fw-bold text-dark mb-2">@note.Title</h5>
+
+                            <p class="card-text text-secondary small flex-grow-1 mb-3" style="white-space: pre-line; line-height: 1.6; color: #495057 !important;">
+                                @note.Content
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center pt-2 border-top border-light">
+                                <span class="text-muted small" style="font-size: 11px;">
+                                    <i class="bi bi-clock me-1"></i> @note.CreatedAt.ToString("dd MMM HH:mm")
+                                </span>
+                                <div class="d-flex gap-2">
+                                    <button class="btn btn-sm btn-link text-primary p-0 text-decoration-none small fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#editNotModal"
+                                            onclick="prepareEditModal('@note.Id', '@JavaScriptEncoder.Default.Encode(note.Title)', '@JavaScriptEncoder.Default.Encode(note.Content)')">
+                                        <i class="bi bi-pencil-square me-1"></i>Düzenle
+                                    </button>
+
+                                    <a asp-action="Delete" asp-route-id="@note.Id" class="text-danger text-decoration-none small fw-bold" onclick="return confirm('Bu notu silmek istediğinize emin misiniz?')">
+                                        <i class="bi bi-trash3-fill me-1"></i>Sil
+                                    </a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="yeniNotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="background-color: #2a2a40; color: white;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-info"><i class="bi bi-pencil-square me-2"></i>Not Defteri Sayfası</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-light">Not Başlığı</label>
+                        <input type="text" name="Title" class="form-control border-0 text-white p-2.5" placeholder="Örn: Ders Notları" required style="background-color: #1a1a2e !important;" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-light">Metin Alanı</label>
+                        <textarea name="Content" class="form-control border-0 text-white p-2.5" rows="5" placeholder="Notunuzu buraya yazın..." required style="background-color: #1a1a2e !important; resize: none;"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold text-light"><i class="bi bi-camera-fill me-1 text-info"></i> Fotoğraf Ekle (Opsiyonel)</label>
+                        <input type="file" name="noteImage" class="form-control border-0 text-white small" accept="image/*" style="background-color: #1a1a2e !important;" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">Vazgeç</button>
+                    <button type="submit" class="btn btn-sm btn-info text-white rounded-pill px-4 fw-bold shadow-sm" style="background-color: #0dcaf0; border: none;">Panoya İğnele</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editNotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="background-color: #2a2a40; color: white;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold text-warning"><i class="bi bi-pencil-fill me-2"></i>Notu Güncelle</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                <input type="hidden" id="editNoteId" name="Id" />
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-light">Not Başlığı</label>
+                        <input type="text" id="editNoteTitle" name="Title" class="form-control border-0 text-white p-2.5" required style="background-color: #1a1a2e !important;" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold text-light">Metin Alanı</label>
+                        <textarea id="editNoteContent" name="Content" class="form-control border-0 text-white p-2.5" rows="5" required style="background-color: #1a1a2e !important; resize: none;"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label small fw-semibold text-light"><i class="bi bi-image me-1 text-warning"></i> Fotoğrafı Değiştir (İsteğe Bağlı)</label>
+                        <input type="file" name="editNoteImage" class="form-control border-0 text-white small" accept="image/*" style="background-color: #1a1a2e !important;" />
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-dismiss="modal">İptal</button>
+                    <button type="submit" class="btn btn-sm btn-warning text-dark rounded-pill px-4 fw-bold shadow-sm" style="border: none;">Değişiklikleri Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    function prepareEditModal(id, title, content) {
+        document.getElementById('editNoteId').value = id;
+        document.getElementById('editNoteTitle').value = decodeURIComponent(title);
+        document.getElementById('editNoteContent').value = decodeURIComponent(content);
+    }
+</script>
+
+<style>
+    .not-kart-efekt {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .not-kart-efekt:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important;
+        }
+</style>

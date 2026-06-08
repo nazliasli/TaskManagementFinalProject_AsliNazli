@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container py-5">
+    <div class="p-5 mb-5 bg-white rounded-3 shadow-sm border-start border-info border-5">
+        <div class="container-fluid py-3">
+            <h1 class="display-5 fw-bold text-dark mb-3">
+                <i class="bi bi-lightning-charge-fill text-info"></i> TaskFlow'a Hoş Geldiniz!
+            </h1>
+            <p class="col-md-10 fs-5 text-secondary lead" style="line-height: 1.7;">
+                Merhabalar! Bu sistemimiz; günlük hayatınızı, işlerinizi ve derslerinizi çok daha düzenli bir hale getirebilmeniz için Görev Yönetimi, Kişisel Not Defteri ve Bilgi Paylaşım Blogu olmak üzere harika modüllerden oluşuyor.
+            </p>
+        </div>
+    </div>
+
+    <h4 class="fw-bold text-dark mb-4"><i class="bi bi-grid-fill text-secondary me-2"></i>Sistemimizde Neler Yapabilirsiniz?</h4>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-3 bg-white">
+                <div class="card-body">
+                    <i class="bi bi-check2-square text-success display-6 mb-2"></i>
+                    <h5 class="card-title fw-bold text-dark">Görev Takibi</h5>
+                    <p class="card-text text-muted small">Yapacağınız işleri kategorilere ayırıp listeleyebilir, son teslim tarihlerini belirleyebilir ve durumlarını anlık olarak takip edebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-3 bg-white">
+                <div class="card-body">
+                    <i class="bi bi-sticky text-warning display-6 mb-2"></i>
+                    <h5 class="card-title fw-bold text-dark">Fotoğraflı Not Defteri</h5>
+                    <p class="card-text text-muted small">Aklınıza gelen fikirleri veya ders notlarını yan yana post-it şeklinde saklayabilir, isterseniz notlarınıza fotoğraf/görsel ekleyebilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0 p-3 bg-white">
+                <div class="card-body">
+                    <i class="bi bi-book text-info display-6 mb-2"></i>
+                    <h5 class="card-title fw-bold text-dark">Öneriler & Blog</h5>
+                    <p class="card-text text-muted small">Üretkenlik, zaman yönetimi ve başarı taktikleri üzerine paylaştığımız yazıları, makaleleri ve önerileri bu alandan okuyabilirsiniz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 text-white" style="background-color: #2a2a40;">
+        <div class="card-body p-5 text-center">
+            <h3 class="fw-bold mb-3"><i class="bi bi-shield-lock-fill text-info me-2"></i>Küçük Bir Hatırlatma</h3>
+
+            <p class="mx-auto mb-4 opacity-90" style="max-width: 700px; font-size: 16px; line-height: 1.6;">
+                Sistemimizde bulunan Blog alanına girmek ve içerikleri okumak için <span class="text-info fw-bold">kayıt olmanıza gerek yoktur</span>; ziyaretçi olarak serbestçe inceleyebilirsiniz. Ancak kendinize özel görevler oluşturmak, yapışkan notlar karalamak ve fotoğraf yüklemek gibi diğer tüm kişisel kısımlara erişebilmek için lütfen sisteme kaydolun ya da giriş yapın.
+            </p>
+
+            <div class="mt-4 pt-2 border-top border-secondary">
+                <h4 class="fw-bold text-info mb-4"> Hadi Başlayalım! 😊</h4>
+                <div class="d-flex justify-content-center gap-3">
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-info text-white rounded-pill px-4 fw-bold shadow-sm py-2">Giriş Yap</a>
+                    <a asp-controller="Account" asp-action="Register" class="btn btn-outline-light rounded-pill px-4 fw-medium py-2">Yeni Hesap Aç</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

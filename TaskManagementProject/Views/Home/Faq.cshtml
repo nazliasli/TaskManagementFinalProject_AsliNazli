@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Sıkça Sorulan Sorular";
+}
+
+<div class="container py-4" style="max-width: 900px;">
+    <!-- Üst Başlık -->
+    <div class="text-center mb-5 py-4 bg-white rounded-3 shadow-sm border-bottom border-info border-4">
+        <h1 class="fw-bold text-dark mb-2">
+            <i class="bi bi-question-circle-fill text-info me-2"></i>Sıkça Sorulan Sorular
+        </h1>
+        <p class="text-muted m-0">TaskFlow sistemi, modüllerimiz ve kullanım hakkında merak ettiğiniz tüm detaylar.</p>
+        <div class="badge bg-light text-info border border-info mt-2 px-3 py-2 fw-semibold rounded-pill">
+            <i class="bi bi-unlock-fill me-1"></i> Herkese Açık Sayfa (Kayıt Gerekmez)
+        </div>
+    </div>
+
+    <!-- akerdoan sss alanı-->
+    <div class="accordion d-flex flex-column gap-4" id="faqAccordion">
+
+        <!-- 1. soru -->
+        <div class="card shadow-sm border-0 rounded-3 sss-defter-sayfasi">
+            <div class="card-header bg-white border-0 p-4" id="headingZero">
+                <h5 class="mb-0">
+                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 text-start d-flex justify-content-between align-items-center fs-5 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZero" aria-expanded="true">
+                        1. TaskFlow sistemini kullanmak ücretli midir?
+                        <i class="bi bi-chevron-down text-info fs-6"></i>
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseZero" class="collapse show" data-bs-parent="#faqAccordion">
+                <div class="card-body px-4 pb-4 pt-0 text-secondary" style="line-height: 1.7;">
+                    Hayır, <strong>TaskFlow tamamen ücretsizdir!</strong> Bu platform; öğrencilerin, çalışanların ve üretkenliğini artırmak isteyen herkesin görevlerini ve notlarını hiçbir ücret ödemeden, reklam dahi görmeden özgürce planlayabilmesi için geliştirilmiş açık kaynaklı bir yönetim projesidir.
+                </div>
+            </div>
+        </div>
+
+        <!--2. soru -->
+        <div class="card shadow-sm border-0 rounded-3 sss-defter-sayfasi">
+            <div class="card-header bg-white border-0 p-4" id="headingOne">
+                <h5 class="mb-0">
+                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 text-start d-flex justify-content-between align-items-center fs-5 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        2. TaskFlow projesi tam olarak ne işe yarar?
+                        <i class="bi bi-chevron-down text-info fs-6"></i>
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseOne" class="collapse" data-bs-parent="#faqAccordion">
+                <div class="card-body px-4 pb-4 pt-0 text-secondary" style="line-height: 1.7; text-align: justify;">
+                    TaskFlow; kullanıcıların günlük işlerini, ödevlerini ve projelerini planlı bir şekilde yürütebilmeleri için tasarlanmış modern bir yönetim panelidir. Sistem temel olarak iki ana güce dayanır: Durum takipli <strong>Görev Yönetimi</strong> ve fotoğraflarla zenginleştirilebilen <strong>Kişisel Yapışkan Notlar</strong>.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. soru -->
+        <div class="card shadow-sm border-0 rounded-3 sss-defter-sayfasi">
+            <div class="card-header bg-white border-0 p-4" id="headingTwo">
+                <h5 class="mb-0">
+                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 text-start d-flex justify-content-between align-items-center fs-5 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        3. Hangi modüllere erişmek için kayıt olmak zorunludur?
+                        <i class="bi bi-chevron-down text-info fs-6"></i>
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseTwo" class="collapse" data-bs-parent="#faqAccordion">
+                <div class="card-body px-4 pb-4 pt-0 text-secondary" style="line-height: 1.7;">
+                    Sistemimizde bulunan <strong>Blog (Fikir Köşesi)</strong> ve bu <strong>S.S.S</strong> sayfası tamamen herkese açıktır; ziyaretçiler kayıt olmadan okuyabilir. Ancak tamamen size özel şifreli bir alanda çalışan <em>Görevlerim</em> ve <em>Notlarım</em> sayfalarını kullanabilmek, yeni kayıtlar oluşturup fotoğraf yükleyebilmek için sisteme güvenli bir şekilde üye olmanız gerekmektedir.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. soru -->
+        <div class="card shadow-sm border-0 rounded-3 sss-defter-sayfasi">
+            <div class="card-header bg-white border-0 p-4" id="headingThree">
+                <h5 class="mb-0">
+                    <button class="btn btn-link text-dark fw-bold text-decoration-none w-100 text-start d-flex justify-content-between align-items-center fs-5 p-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        4. Notlar kısmına yüklediğimiz fotoğraflar güvenli mi?
+                        <i class="bi bi-chevron-down text-info fs-6"></i>
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseThree" class="collapse" data-bs-parent="#faqAccordion">
+                <div class="card-body px-4 pb-4 pt-0 text-secondary" style="line-height: 1.7;">
+                    Evet, kesinlikle güvenlidir. Yüklediğiniz her görsel, sunucu tarafında benzersiz şifreli isimlerle (Guid altyapısı kullanılarak) projenin güvenli klasörüne kaydedilir. Ayrıca veritabanı ilişkileri sayesinde, eklediğiniz bir fotoğrafı ve notu sizden başka hiçbir üye veya dış kullanıcı kesinlikle görüntüleyemez.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    .sss-defter-sayfasi {
+        background-color: #ffffff !important;
+        border-left: 6px solid #0dcaf0 !important;
+    }
+
+        .sss-defter-sayfasi button:focus {
+            box-shadow: none !important;
+        }
+</style>
